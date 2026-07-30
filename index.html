@@ -60,22 +60,57 @@
             .nav-links { display: none; } /* Basic responsive fallback */
             .contact-container { grid-template-columns: 1fr; }
         }
+
+/* Mobile Navigation Dropdown */
+.mobile-nav-select {
+    display: none; /* Invisible on desktop / wide screens */
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hides desktop list links on small screens */
+    }
+    .mobile-nav-select {
+        display: block; /* Shows dropdown select box on small screens */
+        padding: 0.5rem 0.75rem;
+        background-color: var(--gray);
+        color: white;
+        border: transparent;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+    }
+}
+
     </style>
 </head>
 <body>
 
     <!-- Header Navigation -->
     <header>
-        <nav>
-            <a href="#home" class="logo">INFINITI ASIA PACIFIC LIMITED</span></a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+        <a href="#" class="logo">Infiniti Asia Pacific Limited</a>
+
+        <!-- Original desktop menu (unchanged) -->
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Pulldown list for mobile navigation -->
+        <select class="mobile-nav-select" onchange="if (this.value) window.location.hash = this.value;">
+            <option value="" disabled selected>Menu</option>
+            <option value="#home">Home</option>
+            <option value="#products">Products</option>
+            <option value="#services">Services</option>
+            <option value="#contact">Contact</option>
+        </select>
+    </nav>
+</header>
 
     <!-- Home / Hero Section -->
     <section id="home">
